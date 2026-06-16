@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beautiful Image Slide</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .slider {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease;
+      width: 400%;
+    }
+    .slide {
+      min-width: 100%;
+      box-sizing: border-box;
+      position: relative;
+    }
+    .slide img {
+      width: 100%;
+      display: block;
+      height: 540px;
+      object-fit: cover;
+    }
+    .caption {
+      position: absolute;
+      left: 20px;
+      bottom: 30px;
+      background: rgba(0,0,0,0.45);
+      padding: 14px 18px;
+      border-radius: 12px;
+      max-width: 80%;
+    }
+    .caption h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    .caption p {
+      margin: 0;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+    .controls {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .control-btn {
+      pointer-events: auto;
+      background: rgba(0,0,0,0.4);
+      border: none;
+      color: #fff;
+      padding: 14px 18px;
+      cursor: pointer;
+      font-size: 18px;
+      border-radius: 50%;
+      margin: 0 20px;
+      transition: background 0.2s ease;
+    }
+    .control-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="slider">
+    <div class="slides" id="slides">
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80" alt="Sunset over mountains">
+        <div class="caption">
+          <h2>Golden Sunset</h2>
+          <p>Warm light spilling over mountain peaks and serene skies.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80" alt="Forest pathway">
+        <div class="caption">
+          <h2>Misty Forest</h2>
+          <p>A peaceful path leading through emerald trees and morning mist.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1200&q=80" alt="Ocean waves">
+        <div class="caption">
+          <h2>Ocean Breeze</h2>
+          <p>Powerful waves and endless blue skies create a calming scene.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1200&q=80" alt="City skyline at night">
+        <div class="caption">
+          <h2>City Lights</h2>
+          <p>Vibrant cityscape shining under a starry evening sky.</p>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="control-btn" id="prev">&#10094;</button>
+      <button class="control-btn" id="next">&#10095;</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.getElementById('slides');
+    const totalSlides = slides.children.length;
+    let currentIndex = 0;
+
+    document.getElementById('next').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlidePosition();
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      updateSlidePosition();
+    });
+
+    function updateSlidePosition() {
+      slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlidePosition();
+    }, 5000);
+  </script>
+</body>
+</html>
